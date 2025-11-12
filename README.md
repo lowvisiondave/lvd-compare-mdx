@@ -39,7 +39,6 @@ Both routes use server-side syntax highlighting with Shiki.
 | **Client Bundle** | 1.82 kB | 23.8 kB (22.0 kB overhead) |
 | **Large Components** | Excluded from bundle | Included in bundle |
 | **Rendering** | 100% Server | SSR + Hydration |
-| **Interactivity** | Component-based only | Full React hooks & APIs |
 | **RSC Payload** | Larger (~2.5 kB) | Smaller (~1.8 kB) |
 
 ## Tech Stack

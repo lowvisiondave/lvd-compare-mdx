@@ -93,7 +93,7 @@ export function MdxContent({ source }: { source: SerializeResult }) {
 
 <p>- Server component uses \`serialize()\` to compile MDX</p>
 <p>- Client component uses \`MDXClient\` for SSR + hydration</p>
-<p>- Full React interactivity available (hooks, browser APIs)</p>
+<p>- Client components supported (both approaches support React hooks and browser APIs)</p>
 <p>- Slightly larger bundle due to client-side MDX runtime</p>
   </TabsContent>
 </Tabs>
@@ -144,7 +144,7 @@ Check the bundle analyzer to see the difference! The server route excludes this 
 - **Higher First Load JS** - 143 kB total (22 kB more than server-side)
 - **All components included** - HeavyComponent and dependencies ARE in client bundle for hydration
 - **SSR + Hydration** - Works without JS, enhanced with JS
-- **Full interactivity** - Can use React hooks and browser APIs
+- **Client-side hydration** - MDX content and components hydrated on client
 - Perfect for interactive, dynamic content
 </EnhancedCard>
 
@@ -158,7 +158,7 @@ The bundle size difference is now **13.1x larger** for the client-side route (1.
 - Page size overhead: **22.0 kB** (23.8 kB - 1.82 kB)
 - First Load JS overhead: **22 kB** (143 kB - 121 kB)
 
-The server-side route renders HeavyComponent on the server, so it's **zero bytes** in the client bundle. The 22 kB difference in First Load JS (143 kB vs 121 kB) shows the real-world impact of including large components in the client bundle. Choose based on your interactivity needs - if you need full React hooks and browser APIs, the bundle increase is worth it.
+The server-side route renders HeavyComponent on the server, so it's **zero bytes** in the client bundle. The 22 kB difference in First Load JS (143 kB vs 121 kB) shows the real-world impact of including large components in the client bundle. Choose based on your rendering needs - if you need client-side MDX hydration, the bundle increase is worth it.
 </Callout>
 
 
@@ -175,7 +175,7 @@ The server-side route renders HeavyComponent on the server, so it's **zero bytes
     { Aspect: "First Load JS", "Server-Side (MDXRemote)": "121 kB", "Client-Side (MDXClient)": "143 kB (22 kB overhead)" },
     { Aspect: "RSC Payload", "Server-Side (MDXRemote)": "Larger (~2.5 kB)", "Client-Side (MDXClient)": "Smaller (~1.8 kB)" },
     { Aspect: "Large Components", "Server-Side (MDXRemote)": "Excluded from bundle", "Client-Side (MDXClient)": "Included in bundle" },
-    { Aspect: "Interactivity", "Server-Side (MDXRemote)": "Component-based only", "Client-Side (MDXClient)": "Full React hooks & APIs" },
+    { Aspect: "Interactivity", "Server-Side (MDXRemote)": "Client components supported", "Client-Side (MDXClient)": "Client components supported" },
     { Aspect: "Hydration", "Server-Side (MDXRemote)": "Component-based only", "Client-Side (MDXClient)": "Full MDX + components" }
   ]}
 />
@@ -263,8 +263,8 @@ The server-side route renders HeavyComponent on the server, so it's **zero bytes
         <div className="flex items-start gap-2">
           <span className="text-green-600 font-semibold">✅</span>
           <div>
-            <strong>Full React capabilities</strong>
-            <p className="text-sm text-muted-foreground mt-1">Hooks, browser APIs, dynamic behavior available</p>
+            <strong>Client-side MDX hydration</strong>
+            <p className="text-sm text-muted-foreground mt-1">MDX content and components hydrated on client for dynamic behavior</p>
           </div>
         </div>
       </div>
@@ -276,7 +276,7 @@ The server-side route renders HeavyComponent on the server, so it's **zero bytes
 
 **Use MDXRemote** for static content where bundle size matters most. The larger RSC payload is acceptable since it's pre-rendered HTML that loads instantly.
 
-**Use MDXClient** for interactive content where you need React hooks, or for dynamic content that needs client-side processing. This includes:
+**Use MDXClient** for dynamic content that needs client-side MDX processing. This includes:
 - Content fetched from APIs at runtime
 - User-generated MDX that needs parsing and syntax highlighting
 - Dynamic MDX that changes based on user interactions
