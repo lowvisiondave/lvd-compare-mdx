@@ -1,6 +1,4 @@
 import * as MDXComponents from "@/components/mdx-components";
-import { ErrorBoundary } from "@/components/error-boundary";
-import { PerformanceMonitor } from "@/components/performance-monitor";
 import { demoMDXString } from "@/lib/demo-mdx";
 import { prepareMdx } from "@/lib/prepare-mdx";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
@@ -10,6 +8,7 @@ export const metadata: Metadata = {
   title: "Server-Side Rendering (MDXRemote) | MDX Comparison",
   description: "Server-side MDX rendering using MDXRemote with React Server Components and minimal client JavaScript",
 };
+
 
 export default async function ServerPage() {
   // For this demo, we use a local MDX string
@@ -37,14 +36,10 @@ export default async function ServerPage() {
 
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-white rounded-lg shadow-md p-8 prose prose-lg max-w-none">
-          <ErrorBoundary>
-            <PerformanceMonitor route="server">
-              <MDXRemote
-                source={source}
-                components={MDXComponents}
-              />
-            </PerformanceMonitor>
-          </ErrorBoundary>
+          <MDXRemote
+            source={source}
+            components={MDXComponents}
+          />
         </div>
       </div>
 

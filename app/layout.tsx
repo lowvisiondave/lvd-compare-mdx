@@ -26,12 +26,14 @@ export default function RootLayout({
               <div className="flex items-center space-x-4">
                 <Link
                   href="/server"
+                  prefetch={false}
                   className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-colors"
                 >
                   Server (MDXRemote)
                 </Link>
                 <Link
                   href="/client"
+                  prefetch={false}
                   className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50 transition-colors"
                 >
                   Client (MDXClient)

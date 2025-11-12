@@ -1,6 +1,4 @@
 import { MdxContent } from "@/app/client/mdx-content";
-import { ErrorBoundary } from "@/components/error-boundary";
-import { PerformanceMonitor } from "@/components/performance-monitor";
 import { demoMDXString } from "@/lib/demo-mdx";
 import { prepareMdx } from "@/lib/prepare-mdx";
 import { serialize } from "next-mdx-remote-client/serialize";
@@ -10,6 +8,7 @@ export const metadata: Metadata = {
   title: "Client-Side Rendering (MDXClient) | MDX Comparison",
   description: "Client-side MDX rendering using MDXClient with SSR and hydration",
 };
+
 
 export default async function ClientPage() {
   // For this demo, we use a local MDX string
@@ -39,11 +38,7 @@ export default async function ClientPage() {
 
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-white rounded-lg shadow-md p-8 prose prose-lg max-w-none">
-          <ErrorBoundary>
-            <PerformanceMonitor route="client">
-              <MdxContent source={compiledMdx} />
-            </PerformanceMonitor>
-          </ErrorBoundary>
+          <MdxContent source={compiledMdx} />
         </div>
       </div>
 
