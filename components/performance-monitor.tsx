@@ -19,10 +19,8 @@ export function PerformanceMonitor({ children, route }: PerformanceMonitorProps)
       const endTime = performance.now();
       const renderTime = endTime - startTimeRef.current;
 
-      // Log to console for easy comparison
       console.log(`[${route.toUpperCase()}] Render time: ${renderTime.toFixed(2)}ms`);
 
-      // Store in window for easy access
       if (typeof window !== "undefined") {
         (window as { __mdxPerf?: Record<string, number> }).__mdxPerf = {
           ...(window as { __mdxPerf?: Record<string, number> }).__mdxPerf,
@@ -31,7 +29,6 @@ export function PerformanceMonitor({ children, route }: PerformanceMonitorProps)
       }
     };
 
-    // Measure after render
     requestAnimationFrame(() => {
       setTimeout(measurePerformance, 0);
     });

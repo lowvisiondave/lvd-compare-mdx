@@ -12,14 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ClientPage() {
-  // In production, you would fetch MDX content from a CMS, API, or file system
   // For this demo, we use a local MDX string
+  // In production, you would fetch MDX content from a CMS, API, or file system
   const mdxSource = demoMDXString;
-
-  // Prepare MDX with syntax highlighting (shared with server route)
   const { source } = await prepareMdx(mdxSource);
-
-  // Compile MDX on the server
   const compiledMdx = await serialize({ source });
 
   return (

@@ -12,7 +12,6 @@ interface MdxContentProps {
  * Required because components prop must be defined in client component scope
  */
 export function MdxContent({ source }: MdxContentProps) {
-  // Error handling
   if ("error" in source && source.error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-6">
@@ -22,7 +21,6 @@ export function MdxContent({ source }: MdxContentProps) {
     );
   }
 
-  // Type guard
   if (!("compiledSource" in source)) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-6">
