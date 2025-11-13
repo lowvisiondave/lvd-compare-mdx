@@ -1,5 +1,6 @@
 import { DraftToggle } from "@/components/draft-toggle";
 import * as MDXComponents from "@/components/mdx-components";
+import { PerformanceMetrics } from "@/components/performance-metrics";
 import { getMdxContent } from "@/lib/get-mdx-content";
 import { prepareMdx } from "@/lib/prepare-mdx";
 import type { Metadata } from "next";
@@ -42,6 +43,7 @@ export default async function ServerPage() {
               <p className="text-blue-200 text-xs font-mono">
                 Rendered at: {renderedAt} {isEnabled ? "(Dynamic)" : "(Static)"}
               </p>
+              <PerformanceMetrics color="blue" />
             </div>
           </div>
         </div>
