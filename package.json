@@ -29,6 +29,7 @@
     "next-mdx-remote-client": "^1.0.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "recharts": "^2.12.7",
     "shiki": "^1.29.2",
     "tailwind-merge": "^3.4.0"
   },

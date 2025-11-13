@@ -1,0 +1,309 @@
+# MDX Performance Comparison
+
+This demonstrates the performance differences between **server-side** and **client-side** MDX rendering in Next.js 15, including bundle size, hydration overhead, and rendering strategies.
+
+## How It Works
+
+### Server-Side (MDXRemote)
+
+Uses `MDXRemote` from `next-mdx-remote-client/rsc` - a React Server Component that renders MDX on the server. Component code and datasets are **excluded** from the client bundle (client components still require hydration).
+
+```typescript:app/content/page.tsx
+import { MDXRemote } from "next-mdx-remote-client/rsc";
+import { prepareMdx } from "@/lib/prepare-mdx";
+import { getMdxContent } from "@/lib/get-mdx-content";
+import * as components from "@/components/mdx-components";
+
+export default async function ContentPage() {
+  const mdxSource = await getMdxContent();
+  const { source } = await prepareMdx(mdxSource);
+
+  return <MDXRemote source={source} components={components} />;
+}
+```
+
+**Result**: MDX is rendered on the server. Component code and datasets are excluded from the client bundle (client components are hydrated separately).
+
+### Client-Side (MDXClient)
+
+Uses `MDXClient` from `next-mdx-remote-client/csr` - compiles MDX on the server but hydrates on the client. Component code and datasets are **included** in the client bundle for hydration.
+
+```typescript:app/content/page.tsx
+import { serialize } from "next-mdx-remote-client/serialize";
+import { prepareMdx } from "@/lib/prepare-mdx";
+import { getMdxContent } from "@/lib/get-mdx-content";
+import { MdxContent } from "@/components/mdx-content";
+
+export default async function ContentPage() {
+  const mdxSource = await getMdxContent();
+  const { source } = await prepareMdx(mdxSource);
+  const compiledMdx = await serialize({ source });
+
+  return <MdxContent source={compiledMdx} />;
+}
+```
+
+```typescript:components/mdx-content.tsx
+"use client";
+
+import { MDXClient } from "next-mdx-remote-client/csr";
+import * as components from "@/components/mdx-components";
+
+export function MdxContent({ source }: { source: SerializeResult }) {
+  return <MDXClient compiledSource={source.compiledSource} components={components} />;
+}
+```
+
+**Result**: Component code and datasets must be included in the client bundle for hydration.
+
+## Interactive Components
+
+The interactive counter below demonstrates that client-side interactivity works with both server-side and client-side MDX rendering. With server-side rendering, only the interactive component code is included in the client bundle.
+
+<Counter />
+
+## Performance Impact
+
+The **World Statistics** component below demonstrates the performance difference. It includes a 175-country dataset with population and geographic data. This is representative of real-world MDX content that might include:
+
+- Data visualizations with large datasets
+- Interactive components with embedded data
+- Charts or tables with processed information
+
+**Why it matters**: With server-side rendering, this component and its dataset are excluded from the client bundle, reducing initial load time and JavaScript execution. With client-side rendering, everything must be included for hydration, increasing bundle size and hydration overhead.
+
+<WorldStatistics />
+
+## Performance Metrics
+
+<DataTable
+  columns={["Metric", "Server-Side", "Client-Side"]}
+  data={[
+    { Metric: "Page Size", "Server-Side": "2.76 kB", "Client-Side": "11.5 kB" },
+    { Metric: "First Load JS", "Server-Side": "122 kB", "Client-Side": "131 kB" },
+    { Metric: "RSC Payload", "Server-Side": "~2.5 kB", "Client-Side": "~1.8 kB" },
+    { Metric: "Hydration Overhead", "Server-Side": "Minimal (interactive only)", "Client-Side": "Higher (all components)" },
+    { Metric: "Components in Bundle", "Server-Side": "Only interactive (Tabs, Accordion, etc.)", "Client-Side": "All components including heavy (~9 kB)" }
+  ]}
+/>
+
+**Key Differences**:
+- **Bundle Size**: Server-side rendering excludes heavy component code and datasets from the client bundle, resulting in a **4.2x smaller page size** (2.76 kB vs 11.5 kB).
+- **Hydration**: Server-side has minimal hydration overhead (only interactive components), while client-side requires hydrating all components including heavy datasets.
+- **RSC Payload**: Server-side has a slightly larger RSC payload (~2.5 kB) since more content is rendered on the server, but this is offset by excluding component code from the client bundle.
+
+## Additional Content (Collapsed)
+
+The section below contains substantial MDX content that is hidden by default but still included in the MDX payload and bundle. This demonstrates how larger content affects processing time and bundle size.
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="large-content">
+    <AccordionTrigger>Large MDX Content Section</AccordionTrigger>
+    <AccordionContent>
+
+# Comprehensive Web Development Guide
+
+## Introduction to Modern Web Architecture
+
+Modern web development has evolved significantly from static HTML pages to dynamic, interactive applications. The landscape includes various rendering strategies, each with unique benefits and trade-offs. Understanding these patterns is crucial for building performant applications.
+
+### Server-Side Rendering (SSR)
+
+Server-side rendering generates HTML on the server before sending it to the client. This approach provides several advantages:
+
+- **SEO Benefits**: Search engines can easily crawl and index the content
+- **Initial Load Performance**: Users see content faster as HTML is ready immediately
+- **Reduced Client-Side JavaScript**: Less code needs to be downloaded and executed
+
+However, SSR also has drawbacks:
+
+- **Server Load**: Each request requires server processing
+- **Time to Interactive**: May be slower due to server round-trips
+- **Complexity**: Requires server infrastructure and management
+
+### Client-Side Rendering (CSR)
+
+Client-side rendering generates HTML in the browser using JavaScript. This approach offers:
+
+- **Rich Interactivity**: Dynamic updates without page reloads
+- **Reduced Server Load**: Static assets can be served from CDN
+- **Better User Experience**: Smooth transitions and interactions
+
+But CSR also has limitations:
+
+- **SEO Challenges**: Search engines may struggle with JavaScript-heavy content
+- **Initial Load Time**: Users wait for JavaScript to download and execute
+- **Bundle Size**: Large JavaScript bundles can impact performance
+
+### React Server Components (RSC)
+
+React Server Components represent a new paradigm that combines the best of both worlds:
+
+- **Zero Client Bundle**: Server components don't ship JavaScript to the client
+- **Data Fetching**: Direct database access without API layers
+- **Progressive Enhancement**: Client components for interactivity when needed
+
+## Advanced React Patterns
+
+### Component Composition
+
+Component composition is fundamental to building maintainable React applications. By breaking down complex UIs into smaller, reusable components, developers can:
+
+- Improve code reusability
+- Enhance testability
+- Simplify maintenance
+- Enable better code organization
+
+### State Management Strategies
+
+Effective state management is crucial for scalable applications:
+
+**Local State**: Use `useState` for component-specific data that doesn't need to be shared.
+
+**Context API**: Ideal for data that needs to be accessed by multiple components without prop drilling.
+
+**External Libraries**: Tools like Zustand, Redux, or Jotai for complex global state management.
+
+### Performance Optimization Techniques
+
+Performance optimization requires understanding React's rendering cycle:
+
+1. **Memoization**: Use `React.memo`, `useMemo`, and `useCallback` to prevent unnecessary re-renders
+2. **Code Splitting**: Implement lazy loading with `React.lazy` and `Suspense`
+3. **Virtualization**: Use libraries like `react-window` for long lists
+4. **Bundle Analysis**: Regularly analyze bundle size to identify optimization opportunities
+
+## MDX Processing and Compilation
+
+MDX combines Markdown with JSX, enabling rich content authoring:
+
+<CodeBlock language="typescript">
+{`import { MDXRemote } from 'next-mdx-remote/rsc';
+
+export default function Page() {
+  return <MDXRemote source={mdxContent} components={components} />;
+}`}
+</CodeBlock>
+
+### Processing Pipeline
+
+The MDX compilation process involves several steps:
+
+1. **Parsing**: Convert MDX syntax to an abstract syntax tree (AST)
+2. **Transformation**: Apply plugins and transformations
+3. **Compilation**: Generate JavaScript/React code
+4. **Bundling**: Include in the application bundle
+
+### Performance Considerations
+
+Large MDX files can impact performance:
+
+- **Parse Time**: Larger files take longer to parse
+- **Bundle Size**: All content is included in the bundle (unless code-split)
+- **Hydration**: Client-side MDX requires hydration overhead
+
+## Next.js Architecture Deep Dive
+
+### App Router vs Pages Router
+
+Next.js 13+ introduced the App Router with several improvements:
+
+- **React Server Components**: Native support for RSC
+- **Improved Data Fetching**: Better patterns for data loading
+- **Layout System**: Nested layouts for better code organization
+- **Streaming**: Progressive HTML streaming for better perceived performance
+
+### Static vs Dynamic Rendering
+
+Understanding when to use static vs dynamic rendering:
+
+**Static Generation**: Pre-render at build time for optimal performance
+- Use for content that doesn't change frequently
+- Enables CDN caching
+- Reduces server load
+
+**Dynamic Rendering**: Render on each request for fresh content
+- Use for personalized or frequently changing content
+- Requires server processing
+- Better for real-time data
+
+## Bundle Size Optimization Strategies
+
+### Tree Shaking
+
+Tree shaking eliminates unused code from bundles:
+
+- Use ES modules for better tree shaking
+- Avoid default exports when possible
+- Configure bundler correctly
+
+### Code Splitting
+
+Split code into smaller chunks:
+
+- Route-based splitting (automatic in Next.js)
+- Component-based splitting with `React.lazy`
+- Dynamic imports for heavy dependencies
+
+### Asset Optimization
+
+Optimize assets for production:
+
+- Image optimization with Next.js Image component
+- Font optimization and subsetting
+- CSS minification and purging
+
+## React Server Components Best Practices
+
+### When to Use Server Components
+
+Use server components for:
+- Data fetching
+- Accessing backend resources
+- Large dependencies
+- Sensitive information
+
+### When to Use Client Components
+
+Use client components for:
+- Interactivity (onClick, onChange, etc.)
+- Browser APIs (localStorage, geolocation, etc.)
+- State management (useState, useReducer)
+- Effects (useEffect, useLayoutEffect)
+
+### Component Boundaries
+
+Understanding the boundary between server and client components:
+
+- Server components can import and render client components
+- Client components cannot directly import server components
+- Props passed to client components must be serializable
+
+## Performance Monitoring and Metrics
+
+### Core Web Vitals
+
+Monitor these key metrics:
+
+- **LCP (Largest Contentful Paint)**: Measures loading performance
+- **FID (First Input Delay)**: Measures interactivity
+- **CLS (Cumulative Layout Shift)**: Measures visual stability
+
+### Measurement Tools
+
+Various tools for performance measurement:
+
+- **Lighthouse**: Comprehensive performance auditing
+- **WebPageTest**: Detailed performance analysis
+- **Chrome DevTools**: Real-time performance profiling
+- **Next.js Analytics**: Built-in performance monitoring
+
+## Conclusion
+
+Building performant web applications requires understanding various rendering strategies, optimization techniques, and performance metrics. By leveraging modern tools like React Server Components, MDX, and Next.js, developers can create applications that are both feature-rich and performant.
+
+The key is to choose the right approach for each use case, continuously monitor performance, and optimize based on real-world metrics rather than assumptions.
+
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>

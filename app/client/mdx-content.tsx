@@ -12,6 +12,8 @@ interface MdxContentProps {
  * Required because components prop must be defined in client component scope
  */
 export function MdxContent({ source }: MdxContentProps) {
+  // This component handles MDX rendering
+
   if ("error" in source && source.error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-6">

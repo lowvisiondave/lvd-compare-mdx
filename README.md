@@ -1,50 +1,37 @@
-# MDX Rendering Comparison
+# MDX Performance Comparison
 
-Compare MDXRemote (RSC) vs MDXClient rendering approaches in Next.js 15. This project demonstrates the performance differences between server-side and client-side MDX rendering.
+Compare overall performance between server-side (MDXRemote) and client-side (MDXClient) MDX rendering in Next.js 15, including bundle sizes, hydration overhead, and rendering strategies.
 
 ## Quick Start
 
 ```bash
 pnpm install
-pnpm build
-pnpm start
+pnpm dev
 ```
 
-Visit `/server` for MDXRemote or `/client` for MDXClient.
+Visit:
+- `/server` - Server-side rendering (MDXRemote)
+- `/client` - Client-side rendering (MDXClient)
 
 ## Bundle Analysis
-
-To analyze bundle sizes and see the difference between approaches:
 
 ```bash
 pnpm build:analyze
 ```
 
-This will generate interactive bundle analysis reports showing:
-- **Server route**: Minimal bundle size (1.82 kB) - large components excluded
-- **Client route**: Larger bundle (23.8 kB) - includes MDX runtime and all components
-
 ## Performance Metrics
 
-- **Page Size**: Server (1.82 kB) vs Client (23.8 kB) - **13.1x difference**
-- **First Load JS**: Server (121 kB) vs Client (143 kB) - **22 kB overhead**
-- **RSC Payload**: Server (~2.5 kB) vs Client (~1.8 kB)
+- **Page Size**: Server (2.76 kB) vs Client (11.5 kB) - **8.7 kB difference** (4.2x ratio)
+- **First Load JS**: Server (122 kB) vs Client (131 kB) - **9 kB overhead** (~7% increase)
+- **RSC Payload**: Server (~2.5 kB) vs Client (~1.8 kB) - Server has larger payload but excludes component code
+- **Hydration Overhead**: Server (minimal, interactive only) vs Client (higher, all components)
 
-Both routes use server-side syntax highlighting with Shiki.
+Server-side rendering excludes component code and datasets from the client bundle, reducing initial load time and JavaScript execution. Client-side rendering includes all components for hydration, increasing bundle size and hydration overhead.
 
 ## Key Differences
 
 | Aspect | Server-Side (MDXRemote) | Client-Side (MDXClient) |
 |--------|------------------------|------------------------|
-| **Client Bundle** | 1.82 kB | 23.8 kB (22.0 kB overhead) |
-| **Large Components** | Excluded from bundle | Included in bundle |
+| **Client Bundle** | 2.76 kB | 11.5 kB (8.7 kB overhead, 4.2x ratio) |
+| **Components** | Excluded from bundle | Included in bundle |
 | **Rendering** | 100% Server | SSR + Hydration |
-| **RSC Payload** | Larger (~2.5 kB) | Smaller (~1.8 kB) |
-
-## Tech Stack
-
-- Next.js 15 (App Router)
-- next-mdx-remote-client
-- Shiki (syntax highlighting)
-- Tailwind CSS v4
-- TypeScript

@@ -7,8 +7,7 @@
 export { Callout } from "./callout";
 export { Counter } from "./counter";
 export { DataTable } from "./data-table";
-export { EnhancedCard } from "./enhanced-card";
-export { HeavyComponent } from "./heavy-component";
+export { WorldStatistics } from "./world-statistics";
 export { CodeBlock } from "./ui/code-block";
 export {
   Accordion,
@@ -17,4 +16,3 @@ export {
   AccordionContent,
 } from "./ui/accordion";
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
-export { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
