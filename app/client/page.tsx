@@ -1,6 +1,5 @@
 import { MdxContent } from "@/app/client/mdx-content";
 import { DraftToggle } from "@/components/draft-toggle";
-import { PerformanceMetrics } from "@/components/performance-metrics";
 import { getMdxContent } from "@/lib/get-mdx-content";
 import { prepareMdx } from "@/lib/prepare-mdx";
 import type { Metadata } from "next";
@@ -44,7 +43,6 @@ export default async function ClientPage() {
               <p className="text-purple-200 text-xs font-mono">
                 Rendered at: {renderedAt} {isEnabled ? "(Dynamic)" : "(Static)"}
               </p>
-              <PerformanceMetrics color="purple" />
             </div>
           </div>
         </div>
